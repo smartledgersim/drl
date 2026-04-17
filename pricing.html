@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Transparent pricing for websites and digital marketing for Irish small businesses. Affordable packages from €0 to custom solutions.">
+    
+    <!-- Schema Markup for Pricing -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Pricing - DRL Websites & Digital Marketing",
+      "description": "Affordable pricing for Irish small businesses starting from €0 trial to custom solutions.",
+      "mainEntity": [{
+        "@type": "Product",
+        "name": "Trial Pack",
+        "description": "Free website audit, consultation, and demo landing page",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }, {
+        "@type": "Product",
+        "name": "Basic Pack",
+        "description": "Quick fixes and adjustments for existing websites",
+        "price": "15",
+        "priceCurrency": "EUR"
+      }, {
+        "@type": "Product",
+        "name": "Core Pack",
+        "description": "Starter landing page perfect for local Irish businesses",
+        "price": "49",
+        "priceCurrency": "EUR"
+      }]
+    }
+    </script>
+    
+    <title>Pricing | Websites & Digital Marketing for Irish Small Businesses | DRL</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <style>
+        /* ===== BASE STYLES ===== */
+        :root {
+            --primary-blue: #0a2463;
+            --secondary-blue: #3e7cb1;
+            --light-blue: #dae3e5;
+            --gold: #d4af37;
+            --light-gold: #f4e4a6;
+            --white: #ffffff;
+            --off-white: #f8f9fa;
+            --dark-gray: #2d3748;
+            --gray: #718096;
+            --light-gray: #e2e8f0;
+            --silver: #c0c0c0;
+            --light-silver: #e8e8e8;
+            --maroon: #800000;
+            --light-maroon: #a52a2a;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background: linear-gradient(135deg, var(--off-white) 0%, var(--light-blue) 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Raleway', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            background: linear-gradient(90deg, var(--primary-blue) 0%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        h2 {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            color: var(--primary-blue);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2.5rem;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 2px;
+            animation: expandWidth 0.8s ease-out;
+        }
+        
+        @keyframes expandWidth {
+            from { width: 0; }
+            to { width: 70px; }
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .text-center h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(10, 36, 99, 0.08);
+            transition: var(--transition);
+        }
+        
+        .header-scrolled {
+            padding: 10px 0;
+            box-shadow: 0 10px 30px rgba(10, 36, 99, 0.15);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-family: 'Raleway', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .logo i {
+            color: var(--gold);
+            font-size: 2rem;
+        }
+        
+        .logo span {
+            color: var(--gold);
+        }
+        
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        nav ul li a {
+            font-weight: 500;
+            color: var(--dark-gray);
+            position: relative;
+            padding: 5px 0;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-blue);
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            cursor: pointer;
+        }
+        
+        /* ===== HERO SECTION ===== */
+        .page-hero {
+            padding: 180px 0 100px;
+            background: linear-gradient(135deg, 
+                rgba(10, 36, 99, 0.9) 0%, 
+                rgba(62, 124, 177, 0.8) 100%),
+                url('https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            animation: patternMove 20s linear infinite;
+        }
+        
+        @keyframes patternMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(60px, 60px); }
+        }
+        
+        .page-hero h1 {
+            color: var(--white);
+            background: none;
+            -webkit-text-fill-color: var(--white);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .page-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* ===== PRICING CARDS ===== */
+        .pricing-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        
+        .pricing-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid rgba(10, 36, 99, 0.1);
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .pricing-card.popular {
+            border: 2px solid var(--gold);
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-15px);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: var(--gold);
+            color: var(--primary-blue);
+            padding: 8px 40px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transform: rotate(45deg);
+            z-index: 1;
+        }
+        
+        .pricing-header {
+            padding: 40px 30px 30px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-header:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: linear-gradient(45deg, 
+                transparent 30%, 
+                rgba(255, 255, 255, 0.1) 50%, 
+                transparent 70%);
+            animation: shimmer 6s infinite linear;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+        
+        .pricing-header h3 {
+            color: var(--white);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .price span {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+        
+        .pricing-body {
+            padding: 30px;
+        }
+        
+        .pricing-features {
+            list-style: none;
+        }
+        
+        .pricing-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .pricing-features li i {
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+        
+        .pricing-footer {
+            padding: 0 30px 30px;
+            text-align: center;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            outline: none;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn:hover:before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--light-gold) 100%);
+            color: var(--primary-blue);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.3);
+        }
+        
+        /* ===== BASIC PACK (ADDED) ===== */
+        .basic-pack {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 5px solid var(--secondary-blue);
+        }
+        
+        /* ===== SILVER PACK (SILVER COLOR) ===== */
+        .silver-pack-section {
+            background: linear-gradient(135deg, var(--silver) 0%, #a0a0a0 100%);
+            border-radius: var(--border-radius);
+            padding: 60px;
+            margin: 80px 0;
+        }
+        
+        .silver-pack-section h2,
+        .silver-pack-section p {
+            color: var(--dark-gray);
+        }
+        
+        .silver-pack-section h2:after {
+            background: var(--dark-gray);
+        }
+        
+        .silver-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .silver-item {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--silver);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .silver-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .silver-item:before {
+            content: '+';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 2rem;
+            color: var(--light-silver);
+            font-weight: 700;
+        }
+        
+        .silver-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            margin: 15px 0;
+        }
+        
+        /* ===== PREMIUM PACK (MAROON GRADIENT) ===== */
+        .premium-pack-section {
+            background: linear-gradient(135deg, var(--maroon) 0%, #600000 100%);
+            color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 80px;
+            margin: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .premium-pack-section:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        .premium-pack-section h2,
+        .premium-pack-section p {
+            color: var(--white);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .premium-pack-section h2:after {
+            background: var(--gold);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .premium-features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .premium-feature {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+        }
+        
+        .premium-feature:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+        
+        .premium-feature i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        /* ===== GOLD PACK DETAILS ===== */
+        .custom-solution {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(244, 228, 166, 0.05) 100%);
+            border: 2px dashed var(--gold);
+            border-radius: var(--border-radius);
+            padding: 60px;
+            margin: 80px 0;
+            text-align: center;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .feature-item {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-item:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--gold) 0%, var(--light-gold) 100%);
+        }
+        
+        .feature-item i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        /* ===== PAYMENT STRUCTURE ===== */
+        .payment-section {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 60px;
+            margin: 80px 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .payment-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .payment-step {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(10, 36, 99, 0.05) 0%, rgba(218, 227, 229, 0.1) 100%);
+            border-radius: var(--border-radius);
+            position: relative;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin: 0 auto 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step-number:before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--light-gold) 100%);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.5;
+        }
+        
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+            border-radius: var(--border-radius);
+            margin: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.5; }
+        }
+        
+        .cta-section h2 {
+            color: var(--white);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-section h2:after {
+            background: var(--gold);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .cta-section p {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-family: 'Raleway', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links h4 {
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links ul li a {
+            color: var(--light-blue);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links ul li a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* ===== GDPR BANNER ===== */
+        .gdpr-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 20px;
+            z-index: 9999;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .gdpr-banner.show {
+            transform: translateY(0);
+        }
+        
+        .gdpr-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .gdpr-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 992px) {
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+            
+            .pricing-card.popular:hover {
+                transform: translateY(-15px);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 15px 20px;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                padding: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul li {
+                margin-left: 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .page-hero {
+                padding: 150px 0 80px;
+            }
+            
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .silver-pack-section,
+            .premium-pack-section,
+            .custom-solution,
+            .payment-section {
+                padding: 40px 20px;
+                margin: 60px 0;
+            }
+            
+            .gdpr-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .section-padding {
+                padding: 60px 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .page-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 14px 28px;
+                width: 100%;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- GDPR Banner -->
+    <div class="gdpr-banner" id="gdprBanner">
+        <div class="gdpr-content">
+            <p>We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies. <a href="cookie-policy.html" style="color: var(--gold); text-decoration: underline;">Cookie Policy</a></p>
+            <div class="gdpr-buttons">
+                <button class="btn btn-secondary" onclick="acceptCookies()">Accept All</button>
+                <button class="btn btn-outline" onclick="customizeCookies()">Customize</button>
+                <button class="btn btn-outline" onclick="rejectCookies()">Reject</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-code"></i>
+                D<span>RL</span>
+            </a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="pricing.html" class="active"><i class="fas fa-tag"></i> Pricing</a></li>
+                    <li><a href="portfolio.html"><i class="fas fa-briefcase"></i> Portfolio</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                    <li><a href="book.html" class="btn btn-primary"><i class="fas fa-calendar-check"></i> Book a Call</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <div class="container">
+            <h1 class="animate__animated animate__fadeInDown">Simple, Transparent Pricing</h1>
+            <p class="animate__animated animate__fadeInUp">Affordable packages designed specifically for Irish small businesses. No hidden fees, no jargon, just results.</p>
+            <a href="#pricing" class="btn btn-secondary animate__animated animate__fadeInUp">
+                <i class="fas fa-arrow-down"></i> View Plans
+            </a>
+        </div>
+    </section>
+
+    <!-- Main Pricing Section -->
+    <section id="pricing" class="section-padding">
+        <div class="container">
+            <div class="text-center">
+                <h2>Choose Your Perfect Plan</h2>
+                <p class="pricing-intro">Start small and scale up as your business grows. All plans include free support and guidance.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Trial Pack -->
+                <div class="pricing-card" data-aos="fade-up">
+                    <div class="pricing-header">
+                        <h3>Trial Pack</h3>
+                        <div class="price">€0</div>
+                        <p>Try Before You Buy</p>
+                    </div>
+                    <div class="pricing-body">
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> Free website audit</li>
+                            <li><i class="fas fa-check"></i> Free online presence review</li>
+                            <li><i class="fas fa-check"></i> Free consultation</li>
+                            <li><i class="fas fa-check"></i> Free demo landing page</li>
+                            <li><i class="fas fa-check"></i> Free quote for fixes or updates</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-footer">
+                        <a href="contact.html" class="btn btn-outline">Get Started Free</a>
+                    </div>
+                </div>
+
+                <!-- Basic Pack -->
+                <div class="pricing-card basic-pack" data-aos="fade-up" data-aos-delay="100">
+                    <div class="pricing-header">
+                        <h3>Basic Pack</h3>
+                        <div class="price">€15<span>–€30</span></div>
+                        <p>Low‑Cost Services & Light Support</p>
+                    </div>
+                    <div class="pricing-body">
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> Fix small text or spacing issue</li>
+                            <li><i class="fas fa-check"></i> Rewrite service description</li>
+                            <li><i class="fas fa-check"></i> Add new photo or update opening hours</li>
+                            <li><i class="fas fa-check"></i> Changing font design</li>
+                            <li><i class="fas fa-check"></i> Mini SEO tune‑up (titles + meta)</li>
+                            <li><i class="fas fa-check"></i> Report layout issue</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-footer">
+                        <a href="contact.html" class="btn btn-outline">Request a Fix</a>
+                    </div>
+                </div>
+
+                <!-- Core Pack - Most Popular -->
+                <div class="pricing-card popular" data-aos="fade-up" data-aos-delay="200">
+                    <div class="popular-badge">MOST POPULAR</div>
+                    <div class="pricing-header">
+                        <h3>Core Pack</h3>
+                        <div class="price">€49</div>
+                        <p>Starter Landing Page</p>
+                    </div>
+                    <div class="pricing-body">
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> 1-page website</li>
+                            <li><i class="fas fa-check"></i> Mobile-friendly design</li>
+                            <li><i class="fas fa-check"></i> Clean HTML/CSS</li>
+                            <li><i class="fas fa-check"></i> Services, reviews, contact</li>
+                            <li><i class="fas fa-check"></i> Basic SEO included</li>
+                            <li><i class="fas fa-check"></i> Domain & hosting guidance</li>
+                            <li><i class="fas fa-check"></i> 2 Handover options</li>
+                            <li><i class="fas fa-check"></i> 1 round of edits</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-footer">
+                        <a href="book.html" class="btn btn-primary">Book a €49 Site</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Silver Pack Add-Ons -->
+    <section class="silver-pack-section">
+        <div class="container">
+            <div class="text-center">
+                <h2>Silver Pack - Premium Add‑Ons</h2>
+                <p class="pricing-intro">€15–€120 - Add more value once you're live.</p>
+            </div>
+            
+            <div class="silver-grid">
+                <div class="silver-item" data-aos="fade-up">
+                    <h4>Add a new service</h4>
+                    <div class="silver-price">€15</div>
+                    <p>Add a new service or product page to your existing website</p>
+                </div>
+                
+                <div class="silver-item" data-aos="fade-up" data-aos-delay="100">
+                    <h4>Add a new photo gallery</h4>
+                    <div class="silver-price">€25</div>
+                    <p>Professional image gallery with lightbox functionality</p>
+                </div>
+                
+                <div class="silver-item" data-aos="fade-up" data-aos-delay="200">
+                    <h4>Add a Contact Us form</h4>
+                    <div class="silver-price">€35</div>
+                    <p>Custom contact form with email notifications and spam protection</p>
+                </div>
+                
+                <div class="silver-item" data-aos="fade-up" data-aos-delay="300">
+                    <h4>Add a booking system</h4>
+                    <div class="silver-price">€45</div>
+                    <p>Online booking and appointment scheduling system</p>
+                </div>
+                
+                <div class="silver-item" data-aos="fade-up" data-aos-delay="400">
+                    <h4>Add a testimonials section</h4>
+                    <div class="silver-price">€60</div>
+                    <p>Customer reviews and testimonials display with star ratings</p>
+                </div>
+                
+                <div class="silver-item" data-aos="fade-up" data-aos-delay="500">
+                    <h4>Add a full page</h4>
+                    <div class="silver-price">€80</div>
+                    <p>Complete new page with custom content and design</p>
+                </div>
+                
+                <div class="silver-item" data-aos="fade-up" data-aos-delay="600">
+                    <h4>Light Admin & Bookkeeping support</h4>
+                    <div class="silver-price">€120</div>
+                    <p>Light administrative and bookkeeping support services</p>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 40px;">
+                <a href="contact.html" class="btn btn-primary">
+                    <i class="fas fa-cart-plus"></i> Add to Your Plan
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Pack -->
+    <section class="premium-pack-section">
+        <div class="container">
+            <div class="text-center">
+                <h2>Premium Pack - Ongoing Support</h2>
+                <p class="pricing-intro">From €120 - Stay on call for your clients with comprehensive support.</p>
+            </div>
+            
+            <div class="premium-features-grid">
+                <div class="premium-feature" data-aos="fade-up">
+                    <i class="fas fa-sync-alt"></i>
+                    <h4>Website Updates</h4>
+                    <p>Content changes, reposting, revamping to keep your site fresh</p>
+                </div>
+                
+                <div class="premium-feature" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-wrench"></i>
+                    <h4>Fixes & Improvements</h4>
+                    <p>Fixes in layout and design, small process improvements</p>
+                </div>
+                
+                <div class="premium-feature" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>SEO/SERP Improvement</h4>
+                    <p>Continuous optimization for better search engine rankings</p>
+                </div>
+                
+                <div class="premium-feature" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-users"></i>
+                    <h4>Custom Admin Support</h4>
+                    <p>Word, Excel, Database management and support</p>
+                </div>
+                
+                <div class="premium-feature" data-aos="fade-up" data-aos-delay="400">
+                    <i class="fas fa-share-alt"></i>
+                    <h4>Social Media Management</h4>
+                    <p>Facebook, Instagram, LinkedIn, and other platforms</p>
+                </div>
+                
+                <div class="premium-feature" data-aos="fade-up" data-aos-delay="500">
+                    <i class="fas fa-book"></i>
+                    <h4>Bookkeeping & Digital Marketing</h4>
+                    <p>Custom bookkeeping and digital marketing campaigns</p>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 40px; position: relative; z-index: 1;">
+                <p><strong>Includes:</strong> Starter, Basic, Core and Silver Offer</p>
+                <a href="book.html" class="btn btn-secondary" style="margin-top: 20px;">
+                    <i class="fas fa-headset"></i> Get Premium Support
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gold Pack - Custom Solution -->
+    <section class="custom-solution">
+        <div class="container">
+            <div class="text-center">
+                <h2>Gold Pack - Technical Writing & Support</h2>
+                <p class="pricing-intro">€ Custom - Look like the experts with comprehensive technical solutions.</p>
+                
+                <div class="features-grid">
+                    <div class="feature-item" data-aos="fade-up">
+                        <i class="fas fa-video"></i>
+                        <h4>Video Gallery Integration</h4>
+                        <p>YouTube integration and professional video content management</p>
+                    </div>
+                    
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-newspaper"></i>
+                        <h4>Professional Content Marketing</h4>
+                        <p>Expert articles and content marketing strategies</p>
+                    </div>
+                    
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h4>E-commerce Setup</h4>
+                        <p>Complete online store implementation and maintenance</p>
+                    </div>
+                    
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="300">
+                        <i class="fas fa-bullhorn"></i>
+                        <h4>Social Advertising</h4>
+                        <p>Video and display advertising campaign management</p>
+                    </div>
+                    
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="400">
+                        <i class="fas fa-envelope"></i>
+                        <h4>Email Marketing</h4>
+                        <p>Automated e‑mail marketing campaigns setup and maintenance</p>
+                    </div>
+                    
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="500">
+                        <i class="fas fa-chart-bar"></i>
+                        <h4>Competitor Monitoring</h4>
+                        <p>Continuous competitor analysis and strategy adjustment</p>
+                    </div>
+                </div>
+                
+                <a href="contact.html" class="btn btn-secondary" style="margin-top: 40px;">
+                    <i class="fas fa-comments"></i> Let's Talk About Your Requirements
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Structure -->
+    <section class="payment-section">
+        <div class="container">
+            <div class="text-center">
+                <h2>How It Works - Simple Payment Structure</h2>
+                <p class="pricing-intro">Clear & fair pricing with no surprises. We believe in transparency.</p>
+            </div>
+            
+            <div class="payment-steps">
+                <div class="payment-step" data-aos="fade-up">
+                    <div class="step-number">1</div>
+                    <h4>Choose Your Plan</h4>
+                    <p>Select the package that best fits your business needs and budget.</p>
+                </div>
+                
+                <div class="payment-step" data-aos="fade-up" data-aos-delay="100">
+                    <div class="step-number">2</div>
+                    <h4>50% Deposit</h4>
+                    <p>For the €49 landing page: 50% deposit to start, balance on launch.</p>
+                </div>
+                
+                <div class="payment-step" data-aos="fade-up" data-aos-delay="200">
+                    <div class="step-number">3</div>
+                    <h4>Agreed Hours</h4>
+                    <p>For hourly work: suggested amount of hours agreed in advance.</p>
+                </div>
+                
+                <div class="payment-step" data-aos="fade-up" data-aos-delay="300">
+                    <div class="step-number">4</div>
+                    <h4>Irish Payment</h4>
+                    <p>Invoices in Euro, payable to an Irish bank account or Paypal/Stripe.</p>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 40px;">
+                <p><strong>Wanna try this but lack trust?</strong> Start with our Trial or Basic Pack, then decide if you wanna scale up. No strings attached.</p>
+                <a href="contact.html" class="btn btn-outline" style="margin-top: 20px;">
+                    <i class="fas fa-wrench"></i> Request a Quick Fix
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Transform Your Online Presence?</h2>
+            <p>Join hundreds of Irish small businesses who've trusted DRL with their digital presence. Get started with our risk-free trial today.</p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1;">
+                <a href="book.html" class="btn btn-secondary">
+                    <i class="fas fa-calendar-check"></i> Book a Free Consultation
+                </a>
+                <a href="contact.html" class="btn btn-primary">
+                    <i class="fas fa-envelope"></i> Get a Custom Quote
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">D<span>RL</span></div>
+                    <p>Websites & Digital Marketing for local Irish small businesses</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="pricing.html#trial">Trial Pack</a></li>
+                        <li><a href="pricing.html#basic">Basic Pack</a></li>
+                        <li><a href="pricing.html#core">Core Pack</a></li>
+                        <li><a href="pricing.html#silver">Silver Pack</a></li>
+                        <li><a href="pricing.html#premium">Premium Pack</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="book.html">Book a Call</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="cookie-policy.html">Cookie Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Design Resources by Laninya. All rights reserved.</p>
+                <p>Websites & Digital Marketing for local Irish small businesses</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Header Scroll Effect
+        const header = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+        
+        // GDPR Functions
+        function acceptCookies() {
+            setCookie('gdpr_consent', 'all', 365);
+            document.getElementById('gdprBanner').classList.remove('show');
+            // Trigger GA4 consent
+            if (typeof gtag !== 'undefined') {
+                gtag('consent', 'update', {
+                    'analytics_storage': 'granted',
+                    'ad_storage': 'granted'
+                });
+            }
+        }
+        
+        function rejectCookies() {
+            setCookie('gdpr_consent', 'rejected', 365);
+            document.getElementById('gdprBanner').classList.remove('show');
+            // Reject GA4 tracking
+            if (typeof gtag !== 'undefined') {
+                gtag('consent', 'update', {
+                    'analytics_storage': 'denied',
+                    'ad_storage': 'denied'
+                });
+            }
+        }
+        
+        function customizeCookies() {
+            // Show cookie customization modal (implement as needed)
+            alert('Cookie customization panel would appear here with detailed options.');
+        }
+        
+        function setCookie(name, value, days) {
+            const d = new Date();
+            d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
+            const expires = "expires=" + d.toUTCString();
+            document.cookie = name + "=" + value + ";" + expires + ";path=/;SameSite=Strict";
+        }
+        
+        function getCookie(name) {
+            const nameEQ = name + "=";
+            const ca = document.cookie.split(';');
+            for(let i=0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) === ' ') c = c.substring(1);
+                if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length);
+            }
+            return null;
+        }
+        
+        // Show GDPR banner if consent not given
+        window.addEventListener('DOMContentLoaded', () => {
+            if (!getCookie('gdpr_consent')) {
+                setTimeout(() => {
+                    document.getElementById('gdprBanner').classList.add('show');
+                }, 1000);
+            }
+            
+            // Initialize AOS animations
+            if (typeof AOS !== 'undefined') {
+                AOS.init({
+                    duration: 800,
+                    once: true,
+                    offset: 100
+                });
+            }
+        });
+        
+        // GA4 Tracking (GDPR compliant)
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        
+        // Set default consent to 'denied' until user accepts
+        gtag('consent', 'default', {
+            'analytics_storage': getCookie('gdpr_consent') === 'all' ? 'granted' : 'denied',
+            'ad_storage': getCookie('gdpr_consent') === 'all' ? 'granted' : 'denied'
+        });
+        
+        // Your GA4 Measurement ID (replace with actual ID)
+        gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    
+    <!-- AOS Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</body>
+</html>

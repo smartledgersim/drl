@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book a free consultation call with DRL for websites and digital marketing for Irish small businesses. 15-minute discovery calls available.">
+    <title>Book a Call - DRL Websites & Digital Marketing for Irish Businesses</title>
+    
+    <!-- Reuse same styles and scripts -->
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Calendly widget -->
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #0a2463;
+            --secondary-blue: #3e7cb1;
+            --light-blue: #dae3e5;
+            --gold: #d4af37;
+            --light-gold: #f4e4a6;
+            --white: #ffffff;
+            --off-white: #f8f9fa;
+            --dark-gray: #2d3748;
+            --gray: #718096;
+            --light-gray: #e2e8f0;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--off-white);
+            overflow-x: hidden;
+        }
+        
+        /* Header (same as before) */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .logo {
+            font-family: 'Raleway', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            color: var(--gold);
+            margin-right: 10px;
+        }
+        
+        .logo span {
+            color: var(--gold);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            font-weight: 500;
+            color: var(--dark-gray);
+            text-decoration: none;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-blue);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+        }
+        
+        /* Book Page Specific Styles */
+        .page-hero {
+            padding: 180px 0 80px;
+            background: linear-gradient(135deg, var(--secondary-blue) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .page-hero h1 {
+            font-size: 3.5rem;
+            color: var(--white);
+            margin-bottom: 20px;
+            background: none;
+            -webkit-text-fill-color: var(--white);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        h2 {
+            font-family: 'Raleway', sans-serif;
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .text-center h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Booking Layout */
+        .booking-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 992px) {
+            .booking-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Booking Info */
+        .booking-info {
+            background: var(--white);
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .booking-step {
+            margin-bottom: 40px;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            color: var(--primary-blue);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        /* Booking Options */
+        .booking-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .booking-option {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            border-top: 5px solid var(--secondary-blue);
+        }
+        
+        .booking-option:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .booking-option.featured {
+            border-top: 5px solid var(--gold);
+            transform: scale(1.05);
+        }
+        
+        .booking-option.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+        
+        .option-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-blue);
+            margin-bottom: 20px;
+        }
+        
+        .booking-option.featured .option-icon {
+            color: var(--gold);
+        }
+        
+        .option-duration {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 10px;
+        }
+        
+        /* Calendly Container */
+        .calendly-container {
+            background: var(--white);
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            min-height: 600px;
+        }
+        
+        /* CTA Buttons */
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(10, 36, 99, 0.2);
+        }
+        
+        .btn-secondary {
+            background: var(--gold);
+            color: var(--primary-blue);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.3);
+        }
+        
+        .btn-block {
+            width: 100%;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        /* Preparation Tips */
+        .preparation-tips {
+            background: linear-gradient(135deg, rgba(10, 36, 99, 0.05) 0%, rgba(218, 227, 229, 0.1) 100%);
+            border-radius: 15px;
+            padding: 50px;
+            margin-top: 50px;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .tip-item {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .tip-item i {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 80px 0 30px;
+            margin-top: 100px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .booking-info, .calendly-container {
+                padding: 30px 20px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            }
+            
+            .booking-option.featured {
+                transform: none;
+            }
+            
+            .booking-option.featured:hover {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-palette"></i> D<span>R</span>L
+            </a>
+            
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="book.html" class="btn btn-primary active">Book a Call</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1 class="animate__animated animate__fadeInDown">Book Your Free Consultation</h1>
+            <p class="animate__animated animate__fadeInUp animate__delay-1s">Schedule a 15-minute discovery call to discuss your project and get personalized recommendations. No pressure, just helpful advice.</p>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="booking-layout" data-aos="fade-up">
+                <!-- Booking Info -->
+                <div class="booking-info">
+                    <h2>How It Works</h2>
+                    
+                    <div class="booking-step">
+                        <div class="step-number">1</div>
+                        <h3>Choose Your Call Type</h3>
+                        <p>Select the type of consultation that best fits your needs. We offer free discovery calls, paid strategy sessions, and quick fix consultations.</p>
+                    </div>
+                    
+                    <div class="booking-step">
+                        <div class="step-number">2</div>
+                        <h3>Pick a Time</h3>
+                        <p>Use our booking system to select a time that works for you. We'll send a confirmation email with a calendar invite and video call link.</p>
+                    </div>
+                    
+                    <div class="booking-step">
+                        <div class="step-number">3</div>
+                        <h3>Prepare for Our Call</h3>
+                        <p>Think about your goals, timeline, and budget. We'll discuss your current situation and provide specific recommendations during our call.</p>
+                    </div>
+                    
+                    <div class="booking-step">
+                        <div class="step-number">4</div>
+                        <h3>Get Your Action Plan</h3>
+                        <p>After our call, you'll receive a summary email with next steps, pricing options, and a timeline for your project if you decide to move forward.</p>
+                    </div>
+                    
+                    <div class="booking-options">
+                        <div class="booking-option" data-aos="fade-right">
+                            <div class="option-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h3>Free Discovery Call</h3>
+                            <p>15-minute consultation to discuss your needs and see if we're a good fit.</p>
+                            <div class="option-duration">15 min • Free</div>
+                        </div>
+                        
+                        <div class="booking-option featured" data-aos="fade-right" data-aos-delay="100">
+                            <div class="option-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Strategy Session</h3>
+                            <p>45-minute deep dive into your business with specific recommendations.</p>
+                            <div class="option-duration">45 min • €30</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Calendly Widget -->
+                <div class="calendly-container" data-aos="fade-left">
+                    <h2>Schedule Your Call</h2>
+                    <p>Choose a date and time that works for you. All times are in Irish Standard Time (GMT+1).</p>
+                    
+                    <!-- Calendly inline widget -->
+                    <div class="calendly-inline-widget" 
+                         data-url="https://calendly.com/your-username" 
+                         style="min-width:320px;height:700px;">
+                    </div>
+                    
+                    <p style="text-align: center; margin-top: 20px; font-size: 0.9rem; color: var(--gray);">
+                        Can't find a suitable time? <a href="contact.html" style="color: var(--gold);">Contact us</a> to arrange an alternative.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Preparation Tips -->
+            <div class="preparation-tips" data-aos="fade-up">
+                <div class="text-center">
+                    <h2>How to Prepare for Our Call</h2>
+                    <p>Get the most out of our consultation with these preparation tips</p>
+                </div>
+                
+                <div class="tips-grid">
+                    <div class="tip-item" data-aos="fade-up">
+                        <i class="fas fa-bullseye"></i>
+                        <h3>Define Your Goals</h3>
+                        <p>Think about what you want to achieve with your website or digital marketing. More customers? Better online presence? Specific sales targets?</p>
+                    </div>
+                    
+                    <div class="tip-item" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-euro-sign"></i>
+                        <h3>Know Your Budget</h3>
+                        <p>Have a rough idea of what you're willing to invest. We offer solutions from €0 to custom packages, so knowing your range helps us provide relevant options.</p>
+                    </div>
+                    
+                    <div class="tip-item" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-clock"></i>
+                        <h3>Consider Your Timeline</h3>
+                        <p>When do you need your project completed? Are you launching a new business or improving an existing one? Timeline affects our approach.</p>
+                    </div>
+                    
+                    <div class="tip-item" data-aos="fade-up" data-aos-delay="300">
+                        <i class="fas fa-star"></i>
+                        <h3>Identify Competitors</h3>
+                        <p>Know which businesses you're competing with or admire online. This helps us understand your market and create a strategy that stands out.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Alternative CTA -->
+            <div class="text-center" style="margin-top: 80px;" data-aos="fade-up">
+                <h3>Not Ready for a Call Yet?</h3>
+                <p style="max-width: 700px; margin: 20px auto 40px;">Start with our free website audit or send us a message with your questions. We're happy to help in whatever way works best for you.</p>
+                <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                    <a href="contact.html" class="btn btn-primary">Request Free Audit</a>
+                    <a href="contact.html" class="btn btn-secondary">Send a Message</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <i class="fas fa-palette"></i> D<span>R</span>L
+                </div>
+                <p>Design Resources by Laninya provides professional websites and digital marketing solutions for local Irish small businesses.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul style="list-style: none;">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="book.html">Book a Call</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <p><i class="fas fa-envelope"></i> hello@designresourcesbylaninya.ie</p>
+                <p><i class="fas fa-phone"></i> +353-1-234-5678</p>
+                <p><i class="fas fa-clock"></i> Mon-Fri: 9:00 AM - 6:00 PM</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2026 Design Resources by Laninya. All rights reserved.</p>
+            <p>Invoices in Euro, payable to an Irish bank account or PayPal/Stripe.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            offset: 100,
+            once: true
+        });
+        
+        // Calendly widget initialization
+        // In production, replace 'your-username' with your actual Calendly username
+        function initCalendly() {
+            Calendly.initInlineWidget({
+                url: 'https://calendly.com/your-username',
+                parentElement: document.querySelector('.calendly-inline-widget'),
+                prefill: {},
+                utm: {}
+            });
+        }
+        
+        // Initialize Calendly when page loads
+        window.addEventListener('DOMContentLoaded', function() {
+            // Wait for Calendly script to load
+            if (typeof Calendly !== 'undefined') {
+                initCalendly();
+            } else {
+                // If not loaded yet, try again after a delay
+                setTimeout(initCalendly, 1000);
+            }
+        });
+        
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            const nav = document.querySelector('nav ul');
+            const icon = this.querySelector('i');
+            
+            if (nav.style.display === 'flex') {
+                nav.style.display = 'none';
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                nav.style.display = 'flex';
+                nav.style.flexDirection = 'column';
+                nav.style.position = 'absolute';
+                nav.style.top = '100%';
+                nav.style.left = '0';
+                nav.style.width = '100%';
+                nav.style.background = 'var(--white)';
+                nav.style.padding = '20px';
+                nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.05)';
+            }
+        });
+        
+        // Booking option click handlers
+        document.querySelectorAll('.booking-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // In a real implementation, this would filter Calendly events
+                // For now, just scroll to Calendly widget
+                document.querySelector('.calendly-container').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

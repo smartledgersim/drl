@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of websites and digital marketing projects for Irish small businesses. See our work for cafés, salons, trades, and local shops.">
+    <title>Portfolio - DRL Websites & Digital Marketing for Irish Businesses</title>
+    
+    <!-- Reuse same styles and scripts -->
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Lightbox for images -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css">
+    
+    <style>
+        :root {
+            --primary-blue: #0a2463;
+            --secondary-blue: #3e7cb1;
+            --light-blue: #dae3e5;
+            --gold: #d4af37;
+            --light-gold: #f4e4a6;
+            --white: #ffffff;
+            --off-white: #f8f9fa;
+            --dark-gray: #2d3748;
+            --gray: #718096;
+            --light-gray: #e2e8f0;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--off-white);
+            overflow-x: hidden;
+        }
+        
+        /* Header (same as before) */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .logo {
+            font-family: 'Raleway', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            color: var(--gold);
+            margin-right: 10px;
+        }
+        
+        .logo span {
+            color: var(--gold);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            font-weight: 500;
+            color: var(--dark-gray);
+            text-decoration: none;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-blue);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+        }
+        
+        /* Portfolio Page Specific Styles */
+        .page-hero {
+            padding: 180px 0 80px;
+            background: linear-gradient(135deg, var(--secondary-blue) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .page-hero h1 {
+            font-size: 3.5rem;
+            color: var(--white);
+            margin-bottom: 20px;
+            background: none;
+            -webkit-text-fill-color: var(--white);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        h2 {
+            font-family: 'Raleway', sans-serif;
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .text-center h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Portfolio Filter */
+        .portfolio-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+        
+        .filter-btn {
+            padding: 10px 25px;
+            background: var(--white);
+            border: 2px solid var(--light-gray);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .filter-btn.active {
+            background: var(--primary-blue);
+            color: var(--white);
+            border-color: var(--primary-blue);
+        }
+        
+        .filter-btn:hover:not(.active) {
+            border-color: var(--gold);
+        }
+        
+        /* Portfolio Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .portfolio-item {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .portfolio-image {
+            height: 250px;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .portfolio-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .portfolio-item:hover .portfolio-image img {
+            transform: scale(1.05);
+        }
+        
+        .portfolio-content {
+            padding: 25px;
+        }
+        
+        .portfolio-category {
+            display: inline-block;
+            background: var(--light-blue);
+            color: var(--primary-blue);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .portfolio-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Client Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .testimonial-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .testimonial-card:before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--gold);
+            opacity: 0.2;
+            font-family: serif;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .client-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .client-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 15px;
+            margin-top: 50px;
+        }
+        
+        .cta-section h2 {
+            color: var(--white);
+        }
+        
+        .cta-section h2:after {
+            background: var(--gold);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(10, 36, 99, 0.2);
+        }
+        
+        .btn-secondary {
+            background: var(--gold);
+            color: var(--primary-blue);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 80px 0 30px;
+            margin-top: 100px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-palette"></i> D<span>R</span>L
+            </a>
+            
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="portfolio.html" class="active">Portfolio</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="book.html" class="btn btn-primary">Book a Call</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1 class="animate__animated animate__fadeInDown">Our Work Speaks for Itself</h1>
+            <p class="animate__animated animate__fadeInUp animate__delay-1s">See how we've helped Irish small businesses succeed online with beautiful, effective websites and digital marketing.</p>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="text-center" data-aos="fade-up">
+                <h2>Featured Projects</h2>
+                <p>Real results for real Irish businesses</p>
+            </div>
+
+            <!-- Portfolio Filter -->
+            <div class="portfolio-filter" data-aos="fade-up">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="cafe">Cafés & Restaurants</button>
+                <button class="filter-btn" data-filter="salon">Salons & Beauty</button>
+                <button class="filter-btn" data-filter="trade">Trades & Services</button>
+                <button class="filter-btn" data-filter="shop">Local Shops</button>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="portfolio-grid" id="portfolioContainer">
+                <!-- Project 1 -->
+                <div class="portfolio-item" data-category="cafe" data-aos="fade-up">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Dublin Coffee House Website">
+                    </div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-category">Café & Restaurant</span>
+                        <h3>Dublin Coffee House</h3>
+                        <p>Complete website redesign with online booking system, menu display, and customer reviews section. Increased online bookings by 40% in first month.</p>
+                        <div class="portfolio-stats">
+                            <div class="stat">
+                                <div class="stat-number">40%</div>
+                                <div class="stat-label">Booking Increase</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number">€49</div>
+                                <div class="stat-label">Package</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="portfolio-item" data-category="salon" data-aos="fade-up">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Galway Beauty Studio Website">
+                    </div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-category">Salon & Beauty</span>
+                        <h3>Galway Beauty Studio</h3>
+                        <p>One-page website with service gallery, booking integration, and social media links. Implemented SEO strategy that doubled organic traffic.</p>
+                        <div class="portfolio-stats">
+                            <div class="stat">
+                                <div class="stat-number">100%</div>
+                                <div class="stat-label">Traffic Growth</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number">€64</div>
+                                <div class="stat-label">Package</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="portfolio-item" data-category="trade" data-aos="fade-up">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Cork Plumbing Services Website">
+                    </div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-category">Trades & Services</span>
+                        <h3>Cork Plumbing Services</h3>
+                        <p>Professional trade website with service areas, emergency contact form, and customer testimonials. Added booking system for non-emergency calls.</p>
+                        <div class="portfolio-stats">
+                            <div class="stat">
+                                <div class="stat-number">25%</div>
+                                <div class="stat-label">More Leads</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number">€94</div>
+                                <div class="stat-label">Package</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="portfolio-item" data-category="shop" data-aos="fade-up">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Local Craft Shop Website">
+                    </div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-category">Local Shop</span>
+                        <h3>Kilkenny Craft Shop</h3>
+                        <p>E-commerce ready website with product gallery, opening hours widget, and location map. Integrated with Instagram for social proof.</p>
+                        <div class="portfolio-stats">
+                            <div class="stat">
+                                <div class="stat-number">60%</div>
+                                <div class="stat-label">Online Sales</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number">€120+</div>
+                                <div class="stat-label">Package</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="portfolio-item" data-category="cafe" data-aos="fade-up">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Waterford Bistro Website">
+                    </div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-category">Café & Restaurant</span>
+                        <h3>Waterford Riverside Bistro</h3>
+                        <p>Menu-focused website with photo gallery, reservation system, and event calendar. Mobile-optimized for on-the-go bookings.</p>
+                        <div class="portfolio-stats">
+                            <div class="stat">
+                                <div class="stat-number">35%</div>
+                                <div class="stat-label">Mobile Bookings</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number">€79</div>
+                                <div class="stat-label">Package</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="portfolio-item" data-category="salon" data-aos="fade-up">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Limerick Hair Salon Website">
+                    </div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-category">Salon & Beauty</span>
+                        <h3>Limerick Style Studio</h3>
+                        <p>Complete digital presence with website, social media integration, and email marketing setup. Added staff profiles and service packages.</p>
+                        <div class="portfolio-stats">
+                            <div class="stat">
+                                <div class="stat-number">50%</div>
+                                <div class="stat-label">Repeat Clients</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number">€149</div>
+                                <div class="stat-label">Package</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Testimonials -->
+    <section class="section-padding" style="background-color: var(--light-blue);">
+        <div class="container">
+            <div class="text-center" data-aos="fade-up">
+                <h2>Client Success Stories</h2>
+                <p>Hear from business owners we've helped succeed online</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-aos="fade-up">
+                    <div class="testimonial-text">
+                        "As a small café owner, I was overwhelmed by web design quotes. DRL delivered exactly what I needed at a fraction of the cost. Our online bookings have never been better!"
+                    </div>
+                    <div class="client-info">
+                        <div class="client-avatar">MC</div>
+                        <div>
+                            <h4>Michael Collins</h4>
+                            <p>Owner, Dublin Coffee House</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-text">
+                        "The €49 landing page was perfect for my plumbing business. It's professional, easy to update, and brings in qualified leads every week. Best investment I've made."
+                    </div>
+                    <div class="client-info">
+                        <div class="client-avatar">SO</div>
+                        <div>
+                            <h4>Sarah O'Brien</h4>
+                            <p>Cork Plumbing Services</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-text">
+                        "Working with DRL transformed our craft shop's online presence. The e-commerce setup was seamless, and we now do more business online than in-store!"
+                    </div>
+                    <div class="client-info">
+                        <div class="client-avatar">JM</div>
+                        <div>
+                            <h4>John Murphy</h4>
+                            <p>Kilkenny Craft Shop</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <div class="container">
+        <div class="cta-section" data-aos="fade-up">
+            <h2>Ready for Your Success Story?</h2>
+            <p style="max-width: 700px; margin: 20px auto 40px;">See what we can do for your business. Start with a free website audit or book a consultation to discuss your needs.</p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="book.html" class="btn btn-secondary">Book Free Consultation</a>
+                <a href="contact.html" class="btn btn-primary">Request Website Audit</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <i class="fas fa-palette"></i> D<span>R</span>L
+                </div>
+                <p>Design Resources by Laninya provides professional websites and digital marketing solutions for local Irish small businesses.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul style="list-style: none;">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="book.html">Book a Call</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <p><i class="fas fa-envelope"></i> hello@designresourcesbylaninya.ie</p>
+                <p><i class="fas fa-phone"></i> +353-1-234-5678</p>
+                <p><i class="fas fa-map-marker-alt"></i> Serving Ireland Nationwide</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2026 Design Resources by Laninya. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            offset: 100,
+            once: true
+        });
+        
+        // Portfolio Filtering
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                const items = document.querySelectorAll('.portfolio-item');
+                
+                items.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            const nav = document.querySelector('nav ul');
+            const icon = this.querySelector('i');
+            
+            if (nav.style.display === 'flex') {
+                nav.style.display = 'none';
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                nav.style.display = 'flex';
+                nav.style.flexDirection = 'column';
+                nav.style.position = 'absolute';
+                nav.style.top = '100%';
+                nav.style.left = '0';
+                nav.style.width = '100%';
+                nav.style.background = 'var(--white)';
+                nav.style.padding = '20px';
+                nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.05)';
+            }
+        });
+        
+        // Lightbox initialization
+        lightbox.option({
+            'resizeDuration': 200,
+            'wrapAround': true,
+            'albumLabel': 'Image %1 of %2'
+        });
+    </script>
+</body>
+</html>
